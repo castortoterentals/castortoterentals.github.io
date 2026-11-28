@@ -6,7 +6,25 @@
 <title>Payment Options | Castor Tote Rentals</title>
 <meta name="description" content="Pay for your Montreal tote rental by Interac e-Transfer or credit card. No PayPal, no hidden fees. | Paiement par virement Interac ou carte de crédit.">
 <link rel="icon" href="favicon.png">
-<link rel="canonical" href="https://castortoterentals.github.io/payment.html">
+<link rel="canonical" href="https://castortoterentals.com/payment.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://castortoterentals.com/#business",
+  "name": "Castor Tote Rentals",
+  "url": "https://castortoterentals.com/payment.html",
+  "image": "https://castortoterentals.com/logo.png",
+  "email": "castor.tote.rentals@proton.me",
+  "areaServed": [
+    { "@type": "City", "name": "Montreal" },
+    { "@type": "City", "name": "Laval" },
+    { "@type": "City", "name": "Longueuil" }
+  ],
+  "priceRange": "$99 to $289",
+  "description": "Pay for your Montreal moving tote rental by Interac e-Transfer or credit card. No hidden fees."
+}
+</script>
 <style>
   :root {
     --yellow: #FFD200;
@@ -213,6 +231,26 @@
     font-size: 0.95rem;
   }
   .deposit-note strong { color: var(--blue-dark); }
+  .bk-field {
+    padding: 12px 14px;
+    border: 2px solid #D8D8D8;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+  }
+  .bk-field:focus { outline: none; border-color: var(--blue-dark); }
+  .bk-submit {
+    background: var(--yellow);
+    color: var(--black);
+    border: none;
+    border-radius: 10px;
+    padding: 14px 22px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .bk-submit:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(255,210,0,0.45); }
   footer {
     background: var(--black);
     color: #999;
@@ -331,6 +369,33 @@
     <span class="lang-fr"><strong>Le dépôt, en mots simples :</strong> 100 $ pour les forfaits de 25 ou 50 bacs, 200 $ pour le forfait de 70 bacs, payé en même temps que votre réservation. Intégralement remboursé dès que vos bacs reviennent intacts. Aucun formulaire, aucun délai de notre part.</span>
   </div>
 
+  <!-- QUICK BOOKING FORM: runs entirely in the visitor browser, no server, no trackers -->
+  <section class="pay-section" id="booking">
+    <h2 class="lang-en">Quick Booking Form</h2>
+    <h2 class="lang-fr">Formulaire De Réservation Rapide</h2>
+    <p class="tagline lang-en">Fill this in and your own email app opens with everything ready to send us. Nothing is stored on any server: this form runs entirely in your browser, no cookies, no trackers, no account.</p>
+    <p class="tagline lang-fr">Remplissez ceci et votre propre application courriel s'ouvre avec tout prêt à nous envoyer. Rien n'est stocké sur un serveur : le formulaire fonctionne entièrement dans votre navigateur, sans témoin, sans traceur, sans compte.</p>
+    <form id="bookingForm" style="max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:12px;" onsubmit="return sendBooking(event);">
+      <input type="text" id="hpField" name="extraInfo" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" aria-hidden="true">
+      <input id="bkName" class="bk-field" required placeholder="Your name / Votre nom">
+      <input id="bkEmail" class="bk-field" required type="email" placeholder="Your email / Votre courriel">
+      <input id="bkDate" class="bk-field" required type="date">
+      <select id="bkPackage" class="bk-field">
+        <option value="Studio package: 25 totes + 1 dolly, $99">Studio / 1½ · 25 totes · $99</option>
+        <option value="50 tote package: 50 totes + 1 dolly, $189">2½ to 4½ · 50 totes · $189</option>
+        <option value="70 tote package: 70 totes + 2 dollies, $289">5½ and up · 70 totes · $289</option>
+        <option value="Small order under 25 totes / Petite commande de moins de 25 bacs">Small order under 25 totes / Petite commande</option>
+      </select>
+      <input id="bkPromo" class="bk-field" placeholder="Promo code (optional) / Code promo (facultatif)">
+      <textarea id="bkMsg" class="bk-field" rows="3" placeholder="Delivery address, extras, questions / Adresse de livraison, suppléments, questions"></textarea>
+      <button type="submit" class="bk-submit">Send Booking Request / Envoyer La Demande</button>
+    </form>
+    <p class="tiny lang-en">Tip: booking at least 48 hours ahead guarantees availability, but last minute requests are accepted whenever equipment is free.</p>
+    <p class="tiny lang-fr">Astuce : réserver au moins 48 h à l'avance garantit la disponibilité, mais les demandes de dernière minute sont acceptées lorsque l'équipement est libre.</p>
+  </section>
+
+  <!-- FUTURE SQUARE PAYMENT LINKS: when ready, paste one styled pay-btn row per package here -->
+
 </main>
 
 <footer>
@@ -377,6 +442,24 @@
       header.classList.remove("scrolled");
     }
   });
+
+  function sendBooking(e) {
+    e.preventDefault();
+    if (document.getElementById("hpField").value !== "") { return false; }
+    var lines = [
+      "Name: " + document.getElementById("bkName").value,
+      "Email: " + document.getElementById("bkEmail").value,
+      "Moving date: " + document.getElementById("bkDate").value,
+      "Package: " + document.getElementById("bkPackage").value,
+      "Promo code: " + document.getElementById("bkPromo").value,
+      "",
+      document.getElementById("bkMsg").value
+    ];
+    window.location.href = "mailto:castor.tote.rentals@proton.me?subject="
+      + encodeURIComponent("Booking request from website form")
+      + "&body=" + encodeURIComponent(lines.join("\n"));
+    return false;
+  }
 </script>
 
 </body>
