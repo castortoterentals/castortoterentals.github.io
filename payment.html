@@ -289,6 +289,38 @@
 </head>
 <body class="en">
 
+<!-- PROMO BANNER: date window based, bilingual, no trackers -->
+<div id="promoBanner" style="display:none;text-align:center;background:#FFD200;color:#141414;font-weight:bold;padding:10px 16px;line-height:1.5;"></div>
+<script>
+(function () {
+  var promos = [
+    { start: [0, 2], end: [0, 31], en: "New Year Fresh Start: 15% off any package with code NEWYEAR15, until January 31", fr: "Nouveau Départ : 15% de rabais sur tout forfait avec le code NEWYEAR15, jusqu'au 31 janvier" },
+    { start: [1, 1], end: [2, 15], en: "Winter Warrior: 5% off small orders (5 to 20 totes) with code WINTER5, until March 15", fr: "Guerrier De L'Hiver : 5% sur les petites commandes (5 à 20 bacs) avec le code WINTER5, jusqu'au 15 mars" },
+    { start: [2, 16], end: [3, 30], en: "Spring Declutter: 10% off small orders with code SPRING10, until April 30", fr: "Grand Nettoyage du Printemps : 10% sur les petites commandes avec le code SPRING10, jusqu'au 30 avril" },
+    { start: [4, 15], end: [5, 14], en: "Moving Season Warmup: 15% off any package with code MOVEUP15, until June 14", fr: "Préparation De La Saison : 15% sur tout forfait avec le code MOVEUP15, jusqu'au 14 juin" },
+    { start: [5, 19], end: [6, 6], en: "MOVING DAY MEGA: 25% off ALL packages with code JOUR25, until July 6", fr: "MEGA JOUR J : 25% de rabais sur TOUS les forfaits avec le code JOUR25, jusqu'au 6 juillet" },
+    { start: [6, 15], end: [7, 15], en: "Construction Holiday: 10% off any package with code CONGE10, until August 15", fr: "Congé De La Construction : 10% sur tout forfait avec le code CONGE10, jusqu'au 15 août" },
+    { start: [8, 1], end: [8, 30], en: "La Rentrée: 5% off 50 and 70 tote packages with code RENTREE5, until September 30", fr: "La Rentrée : 5% sur les forfaits de 50 et 70 bacs avec le code RENTREE5, jusqu'au 30 septembre" },
+    { start: [9, 20], end: [10, 1], en: "Black Friday: 15% off all packages with code CASTORBF15, until December 1", fr: "Vendredi Fou : 15% sur tous les forfaits avec le code CASTORBF15, jusqu'au 1er décembre" },
+    { start: [10, 2], end: [11, 31], en: "Holiday Special: 10% off all packages with code NOEL10, until December 31", fr: "Spécial Fêtes : 10% sur tous les forfaits avec le code NOEL10, jusqu'au 31 décembre" }
+  ];
+  var d = new Date();
+  var m = d.getMonth();
+  var day = d.getDate();
+  for (var i = 0; i < promos.length; i++) {
+    var p = promos[i];
+    if (m >= p.start[0] && m <= p.end[0]) {
+      if ((m > p.start[0] || day >= p.start[1]) && (m < p.end[0] || day <= p.end[1])) {
+        var el = document.getElementById("promoBanner");
+        el.innerHTML = '<span class="lang-en">' + p.en + '</span><span class="lang-fr">' + p.fr + '</span>';
+        el.style.display = "block";
+        break;
+      }
+    }
+  }
+})();
+</script>
+
 <header id="siteHeader">
   <a href="index.html" class="brand">
     <div class="logo-mark">
@@ -297,9 +329,11 @@
     CASTOR <span style="color:var(--blue-dark)">TOTE</span> RENTALS
   </a>
   <nav id="siteNav">
+    <a href="index.html" class="lang-en">Home</a>
     <a href="index.html#services" class="lang-en">Services</a>
     <a href="index.html#pricing" class="lang-en">Pricing</a>
     <a href="blog.html" class="lang-en">Blog</a>
+    <a href="index.html" class="lang-fr">Accueil</a>
     <a href="index.html#services" class="lang-fr">Services</a>
     <a href="index.html#pricing" class="lang-fr">Tarifs</a>
     <a href="blog.html" class="lang-fr">Blogue</a>
